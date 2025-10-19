@@ -71,8 +71,9 @@ class TokenList(T.List[Token]):
         return self
 
     @tokens.setter
-    def tokens(self, value: T.Iterable[Token]) -> None:
-        self[:] = value  # Supported in Python 2 and 3, unlike clear()
+    def tokens(self, value: T.Iterable[Token]) ->None:
+        """TODO: Implement this function"""
+        pass
 
     def serialize(self) -> str:
         return serialize(self)
@@ -150,7 +151,7 @@ def traverse_dict(obj: T.Mapping[str, _T], query: str) -> T.Optional[_T]:
     return cur_obj
 
 
-class TokenTree(object):
+class TokenTree():
     token: Token
     children: T.List['TokenTree']
     metadata: T.Optional[Metadata]
@@ -178,13 +179,10 @@ class TokenTree(object):
     def serialize(self) -> str:
         if not self.token or "id" not in self.token:
             raise ParseException("Could not serialize tree, missing 'id' field.")
-
-        def flatten_tree(root_token: TokenTree, token_list: T.List[Token] = []) -> T.List[Token]:
-            token_list.append(root_token.token)
-
-            for child_token in root_token.children:
-                flatten_tree(child_token, token_list)
-
+        def flatten_tree(root_token: TokenTree, token_list: T.List[Token]=[]) ->T.List[
+            Token]:
+            """TODO: Implement this function"""
+            pass
             return token_list
 
         tokens = flatten_tree(self)

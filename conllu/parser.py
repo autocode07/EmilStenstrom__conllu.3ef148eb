@@ -248,9 +248,9 @@ def parse_nullable_value(value: str) -> T.Optional[str]:
     return value
 
 # DEPRECATED: Mantain old paths until next major version
-def serialize(tokenlist: TokenList) -> str:
-    from conllu.serializer import serialize as new_serialize
-    return new_serialize(tokenlist)
+def serialize(tokenlist: TokenList) ->str:
+    """TODO: Implement this function"""
+    pass
 
 def serialize_field(field: T.Any) -> str:
     from conllu.serializer import serialize_field as new_serialize_field
