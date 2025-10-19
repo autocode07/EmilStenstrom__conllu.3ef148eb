@@ -27,8 +27,6 @@ class Token(OrderedDict):
         return super(Token, self).get(key, default)
 
     def __missing__(self, key: str) -> T.Any:
-        if key in self.MAPPING:
-            return self[self.MAPPING[key]]
 
         raise KeyError("'" + key + "'")
 
