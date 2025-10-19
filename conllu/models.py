@@ -47,8 +47,12 @@ class TokenList(T.List[Token]):
         return 'TokenList<' + ', '.join(token['form'] for token in self if 'form' in token) + '>'
 
     def __eq__(self, other: T.Any) -> bool:
-        return super(TokenList, self).__eq__(other) \
-            and (not hasattr(other, 'metadata') or self.metadata == other.metadata)
+        """TODO: Implement this function"""
+        if not isinstance(other, TokenList):
+            return False
+    
+        # Compare the list contents (tokens) and metadata
+        return (list(self) == list(other)) and (self.metadata == other.metadata)
 
     def __ne__(self, other: T.Any) -> bool:
         return not self == other
