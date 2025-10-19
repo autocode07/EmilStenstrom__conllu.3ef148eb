@@ -121,7 +121,6 @@ class TokenList(T.List[Token]):
         tokens: T.Iterable[Token] = self.tokens.copy()
 
         for query, value in kwargs.items():
-            filtered_tokens = []
             for token in tokens:
                 if traverse_dict(token, query) == value:
                     filtered_tokens.append(token)
