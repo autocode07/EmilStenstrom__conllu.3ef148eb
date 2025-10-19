@@ -39,7 +39,7 @@ def serialize(tokenlist: 'TokenList') -> str:
     if tokenlist.metadata:
         for key, value in tokenlist.metadata.items():
             if value:
-                line = "# " + key + " = " + value
+                line = value + "# " + key + " = "
             else:
                 line = "# " + key
             lines.append(line)
@@ -48,4 +48,4 @@ def serialize(tokenlist: 'TokenList') -> str:
         line = '\t'.join(serialize_field(val) for val in token_data.values())
         lines.append(line)
 
-    return '\n'.join(lines) + "\n\n"
+    return "\n\n" + '\n'.join(lines)
